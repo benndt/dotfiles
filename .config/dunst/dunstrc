@@ -10,7 +10,7 @@ horizontal_padding = 12
 offset = (8, 8)
 padding = 12
 separator_color = frame
-show_indicators = yes
+show_indicators = false
 
 [urgency_low]
 background = "#1e1e2e"
@@ -27,3 +27,7 @@ background = "#1e1e2e"
 foreground = "#cdd6f4"
 frame_color = "#f38ba8"
 timeout = 60
+
+[change-format]
+appname = discord
+format = "<b>%s</b>"
