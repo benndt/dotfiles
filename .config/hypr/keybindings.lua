@@ -44,7 +44,7 @@ hl.bind(mainMod .. " + M", hl.dsp.layout("swapwithmaster master"))
 
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock -q"))
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprctl dispatch exit"))
+hl.bind(mainMod .. " + X", hl.dsp.exit())
 
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
