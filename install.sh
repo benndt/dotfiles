@@ -12,6 +12,7 @@ _create_installed_file() {
 _enable_services() {
   systemctl enable --now --user ssh-agent.service
   systemctl enable --now --user wallpaper.timer
+  systemctl enable --now --user bedtime-reminder.timer
 }
 
 _create_symlinks() {

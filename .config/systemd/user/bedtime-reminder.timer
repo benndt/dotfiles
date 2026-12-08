@@ -1,0 +1,11 @@
+[Unit]
+Description=Run bedtime-reminder.sh
+
+[Timer]
+OnCalendar=22:30
+Persistent=true
+Unit=bedtime-reminder.service
+
+[Install]
+WantedBy=timers.target
+
