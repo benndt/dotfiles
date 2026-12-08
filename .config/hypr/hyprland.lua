@@ -1,6 +1,7 @@
 require("monitor")
 require("autostart")
 require("enviroments")
+require("events")
 require("general")
 require("decoration")
 require("animations")
