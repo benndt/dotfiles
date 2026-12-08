@@ -84,6 +84,24 @@ _print_manual_downloads() {
   done
 }
 
+_ask_for_update() {
+  current_date=$(date +"%d-%m-%Y")
+  last_reminder=$(_get_current_version "reminder")
+
+  if [ "$last_reminder" = "$current_date" ]; then
+    return
+  fi
+
+  echo "Do you want to update all depedencies? (y/n): "
+  read -r result </dev/tty
+
+  if [[ "${result}" == "y" ]]; then
+    update-dependencies
+  fi
+
+  _update_current_version "reminder" "$current_date"
+}
+
 update-dependencies() {
   _update_pacman_packages
   _update_yay_packages
@@ -94,3 +112,6 @@ update-dependencies() {
 
   _print_manual_downloads
 }
+
+_ask_for_update
+
