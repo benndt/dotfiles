@@ -39,18 +39,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "alarm-clock-qr",
-	match = {
-		title = ".*catppuccin_alarm_clock.*",
-	},
-
-	float = true,
-	pin = true,
-	size = "480 480",
-	move = "(monitor_w*.74) (monitor_h*.62)",
-})
-
-hl.window_rule({
 	name = "kde",
 	match = {
 		class = "^(org.freedesktop.impl.portal.desktop.kde)$",
