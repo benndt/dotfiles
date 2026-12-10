@@ -17,6 +17,12 @@ _update_pipx_packages() {
   pipx upgrade-all
 }
 
+_update_nvim_dependencies() {
+  _print_info "Update nvim dependencies"
+  nvim --headless "+Lazy! sync" +qa
+  nvim --headless "+MasonUpdate" +qa
+}
+
 _update_self_managed() {
   local name update_cmd
 
@@ -109,6 +115,7 @@ update-dependencies() {
   _update_self_managed
   _update_git_repositories
   _update_git_file_downloads
+  _update_nvim_dependencies
 
   _print_manual_downloads
 }
