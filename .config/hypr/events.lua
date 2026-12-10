@@ -4,8 +4,8 @@ local workspace_programs = {
 
 local night_workspace_programs = {
 	["1"] = { "alacritty" },
-	["3"] = { "steam" },
-	["4"] = { "discord" },
+	["3"] = { "steam -silent" },
+	["4"] = { "discord --start-minimized" },
 	["5"] = { "firefox" },
 }
 
