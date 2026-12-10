@@ -39,83 +39,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "kde",
-	match = {
-		class = "^(org.freedesktop.impl.portal.desktop.kde)$",
-	},
-
-	float = true,
-	center = true,
-	size = "(monitor_w*.45) (monitor_h*.45)",
-})
-
-hl.window_rule({
-	name = "pavucontrol",
-	match = {
-		class = "^(org.pulseaudio.pavucontrol)$",
-	},
-
-	float = true,
-	center = true,
-	size = "(monitor_w*.45) (monitor_h*.45)",
-})
-
-hl.window_rule({
-	name = "kcalc",
-	match = {
-		class = "^(org.kde.kcalc)$",
-	},
-
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "nm-connection-editor",
-	match = {
-		class = "^(nm-connection-editor)$",
-	},
-
-	float = true,
-	center = true,
-	size = "(monitor_w*.45) (monitor_h*.45)",
-})
-
-hl.window_rule({
-	name = "firefox-picture-in-picture",
-	match = {
-		class = "^(Picture-in-Picture)$",
-	},
-
-	float = true,
-	center = true,
-})
-
-hl.window_rule({
-	name = "exe-files",
-	match = {
-		title = ".*\\.exe",
-	},
-	immediate = true,
-})
-
-hl.window_rule({
-	name = "minecraft",
-	match = {
-		title = ".*minecraft.*",
-	},
-	immediate = true,
-})
-
-hl.window_rule({
-	name = "steam-games",
-	match = {
-		title = ".*(steam_app).*",
-	},
-	immediate = true,
-})
-
-hl.window_rule({
 	name = "godot-debug",
 	match = {
 		initial_title = "^Godot$",
@@ -126,3 +49,55 @@ hl.window_rule({
 	fullscreen_state = "0 0",
 	size = "(monitor_w/1.33) (monitor_h/1.33)",
 })
+
+local apps_to_center = {
+	"org.kde.kcalc",
+}
+
+for _, app in ipairs(apps_to_center) do
+	hl.window_rule({
+		name = app .. "_center",
+		match = {
+			class = "^(" .. app .. ")$",
+		},
+
+		float = true,
+		center = true,
+	})
+end
+
+local apps_to_resize_centered = {
+	"org.pulseaudio.pavucontrol",
+	"org.freedesktop.impl.portal.desktop.kde",
+	"nm-connection-editor",
+}
+
+for _, app in ipairs(apps_to_resize_centered) do
+	hl.window_rule({
+		name = app .. "_resize-centered",
+		match = {
+			class = "^(" .. app .. ")$",
+		},
+
+		float = true,
+		center = true,
+		size = "(monitor_w*.45) (monitor_h*.45)",
+	})
+end
+
+local games = {
+	["exe-files"] = ".*\\.exe",
+	["minecraft"] = ".*minecraft.*",
+	["steam-games"] = ".*(steam_app).*",
+}
+
+for name, title in pairs(games) do
+	hl.window_rule({
+		name = name .. "_allow-tearing",
+		match = {
+			title = title,
+		},
+
+		immediate = true,
+	})
+end
