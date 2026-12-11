@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+source "$DOTFILES_CONFIG/.local/bin/_update-dependencies-helper.sh"
+
+_ask_for_update() {
+  current_date=$(date +"%d-%m-%Y")
+  last_reminder=$(_get_current_version "reminder")
+
+  if [ "$last_reminder" = "$current_date" ]; then
+    return
+  fi
+
+  echo "Do you want to update all depedencies? (y/n): "
+  read -r result </dev/tty
+
+  if [[ "${result}" == "y" ]]; then
+    update-dependencies
+  fi
+
+  _update_current_version "reminder" "$current_date"
+}
+
+_ask_for_update

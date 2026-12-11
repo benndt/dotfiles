@@ -20,7 +20,6 @@ plugins=(
     aliases
     fzf-tab
     git
-    gitweb
     starship
     zoxide
     zsh-autosuggestions
@@ -71,9 +70,6 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
-# commands
-source "$ZSH_CUSTOM/commands/update-dependencies.sh"
-
 # catppuccin_mocha-zsh-syntax-highlighting
 source ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
 
@@ -87,3 +83,4 @@ autoload -Uz compinit && compinit
 source ~/.config/fzf/catppuccin-fzf-mocha.sh
 source <(fzf --zsh)
 
+ask-for-update
