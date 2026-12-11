@@ -4,6 +4,7 @@ local servers = {
   "bashls",
   "gdscript",
   "gdshader_lsp",
+  "just-lsp",
   "lua_ls",
   "markdown_oxide",
   "typos-lsp",
