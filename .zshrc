@@ -83,4 +83,5 @@ autoload -Uz compinit && compinit
 source ~/.config/fzf/catppuccin-fzf-mocha.sh
 source <(fzf --zsh)
 
-ask-for-update
+# auto update request
+source ~/.local/bin/ask-for-update
