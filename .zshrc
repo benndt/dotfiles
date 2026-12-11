@@ -7,23 +7,21 @@ export GODOT_BIN="godot"
 export HISTTIMEFORMAT="%d/%m/%y %T "
 export JUST_COMMAND_COLOR='green'
 export PATH=~/.local/bin:$PATH
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 export XDG_CONFIG_HOME="$HOME/.config"
+export ZOXIDE_CMD_OVERRIDE="cd"
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM="$HOME/.config/oh-my-zsh"
-
-# zsh configs
-ZSH_THEME="zen"
 
 # plugins
 plugins=(
     alias-finder
     aliases
-    command-not-found
     fzf-tab
     git
-    gitweb
-    projects
+    starship
+    zoxide
     zsh-autosuggestions
     zsh-syntax-highlighting
 )
@@ -35,7 +33,7 @@ source "$ZSH"/oh-my-zsh.sh
 
 # keybindings
 bindkey -e
-bindkey -s '^Xgc' 'git commit -m ""\C-b'
+bindkey -s '^Xc' 'git commit -m ""\C-b'
 
 # completion styling
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
@@ -72,24 +70,6 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
-# clear screen and keep buffer
-function clear-screen-keep-buffer() {
-  zle clear-screen
-}
-zle -N clear-screen-keep-buffer
-bindkey '^Xl' clear-screen-keep-buffer
-
-# copy command
-function copy-command() {
-  echo -n $BUFFER | wl-copy
-  zle -M "Copied to clipboard"
-}
-zle -N copy-command
-bindkey '^X^S' copy-command
-
-# commands
-source "$ZSH_CUSTOM/commands/update-dependencies.sh"
-
 # catppuccin_mocha-zsh-syntax-highlighting
 source ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
 
@@ -99,9 +79,9 @@ source <(just --completions=zsh)
 # Load completions
 autoload -Uz compinit && compinit
 
-# zoxide
-eval "$(zoxide init --cmd cd zsh)"
-
 # fzf
 source ~/.config/fzf/catppuccin-fzf-mocha.sh
 source <(fzf --zsh)
+
+# auto update request
+source ~/.local/bin/ask-for-update

@@ -35,7 +35,9 @@ packages:
     - ripgrep
     - rofi
     - slurp
+    - starship
     - stow
+    - superfile
     - tree-sitter-cli
     - waybar
     - xcur2png
@@ -69,7 +71,7 @@ packages:
       install_cmd: "sh -c \"$(curl -fsSL
         https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.\
         sh)\""
-      update_cmd: "local result=$(omz update) && echo $result"
+      update_cmd: 'local result=$(zsh "$ZSH/tools/upgrade.sh" -v minimal) && echo $result'
 
   git_repositories:
     - name: fzf-tab

@@ -1,4 +1,6 @@
-gitweb() {
+#!/usr/bin/env bash
+
+_gitweb() {
   local ssh_url host https_url
 
   ssh_url=$(git remote get-url --push origin)
@@ -10,3 +12,4 @@ gitweb() {
   xdg-open "$https_url"
 }
 
+_gitweb

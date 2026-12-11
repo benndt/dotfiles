@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Bahaaio/pomo/main/config/schema.json
+
+asciiArt:
+  enabled: true
+  font: "mono12"
+  color: "#cba6f7"
+
+work:
+  duration: "25m"
+  title: "Development"
+  notification:
+    enabled: true
+    urgent: true
+    title: "Time to take a break!"
+    message: ""
+    icon: "null"
+  then:
+    - [paplay, /usr/share/sounds/ocean/stereo/alarm-clock-elapsed.oga]
+
+break:
+  duration: "5m"
+  then:
+    - [paplay, /usr/share/sounds/ocean/stereo/alarm-clock-elapsed.oga]
+
+longBreak:
+  enabled: true
+  after: 4
+  duration: "15m"
+  then:
+    - [paplay, /usr/share/sounds/ocean/stereo/alarm-clock-elapsed.oga]

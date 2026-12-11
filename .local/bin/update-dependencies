@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+source "$DOTFILES_CONFIG/.local/bin/_update-dependencies-helper.sh"
+
+_update_all() {
+  _update_pacman_packages
+  _update_yay_packages
+  _update_pipx_packages
+  _update_self_managed
+  _update_git_repositories
+  _update_git_file_downloads
+  _update_nvim_dependencies
+
+  _print_manual_downloads
+}
+
+_update_all
