@@ -1,0 +1,49 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+format = ''' $status$directory$git_branch$git_commit$git_status$git_state
+ $character'''
+right_format = '$cmd_duration'
+continuation_prompt = "[❯❯](pink) "
+
+
+[status]
+disabled = false
+format = "[✘]($style) "
+style = "red"
+
+[cmd_duration]
+min_time = 5000
+format = '[$duration]($style)'
+style = "yellow"
+
+[character]
+success_symbol = '[❯](bold purple)'
+error_symbol = '[❯](bold purple)'
+
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+style = 'blue'
+
+[git_branch]
+style = 'green'
+only_attached = true
+format = '[$branch]($style) '
+
+[git_commit]
+commit_hash_length = 8
+format = '[➦ $hash$tag]($style) '
+
+[git_state]
+rebase = '"'
+bisect = '"'
+merge = '"'
+
+[git_status]
+style = 'yellow'
+format = '[$ahead_behind$all_status]($style)'
+untracked = ''
+stashed = ''
+renamed = ''
+deleted = ''
