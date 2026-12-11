@@ -4,6 +4,7 @@
 
 - Window Manager: [Hyprland](https://github.com/hyprwm/Hyprland)
 - Shell: [zsh](https://www.zsh.org/) with [ohmyzsh](https://github.com/ohmyzsh/ohmyzsh)
+- Prompt: [starship](https://github.com/starship/starship)
 - Terminal: [alacritty](https://github.com/alacritty/alacritty)
 - Bar: [Waybar](https://github.com/Alexays/Waybar)
 - Notification Daemon: [Dunst](https://github.com/dunst-project/dunst)
