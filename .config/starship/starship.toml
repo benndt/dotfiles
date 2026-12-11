@@ -6,7 +6,6 @@ format = ''' $status$directory$git_branch$git_commit$git_status$git_state
 right_format = '$cmd_duration'
 continuation_prompt = "[❯❯](pink) "
 
-
 [status]
 disabled = false
 format = "[✘]($style) "
