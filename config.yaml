@@ -143,3 +143,10 @@ packages:
       cmd: |
         rm -f "$HOME/.config/fzf/catppuccin-fzf-mocha.sh" &&
         wget --no-verbose -P "$HOME/.config/fzf" https://github.com/catppuccin/fzf/raw/main/themes/catppuccin-fzf-mocha.sh
+    - name: bahaaio/pomo
+      type: release
+      cmd: |
+        mkdir "$HOME/.local/bin/pomo-update" && 
+        wget --no-verbose -qO- https://github.com/Bahaaio/pomo/releases/download/v1.2.1/pomo_Linux_x86_64.tar.gz | tar -xzv -C "$HOME/.local/bin/pomo-update" && 
+        mv --update "$HOME/.local/bin/pomo-update/pomo" "$HOME/.local/bin" && 
+        rm -rf "$HOME/.local/bin/pomo-update"
