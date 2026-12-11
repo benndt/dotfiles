@@ -71,7 +71,7 @@ packages:
       install_cmd: "sh -c \"$(curl -fsSL
         https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.\
         sh)\""
-      update_cmd: 'zsh "$ZSH/tools/upgrade.sh" -v minimal'
+      update_cmd: 'local result=$(zsh "$ZSH/tools/upgrade.sh" -v minimal) && echo $result'
 
   git_repositories:
     - name: fzf-tab
