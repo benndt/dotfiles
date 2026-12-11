@@ -42,6 +42,7 @@ return {
         "bash-language-server",
         "clang-format",
         "gdtoolkit",
+        "just-lsp",
         "jq",
         "lua-language-server",
         "markdown-oxide",
