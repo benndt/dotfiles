@@ -104,7 +104,7 @@ _update_self_managed() {
 }
 
 _update_git_file_downloads() {
-  local name type cmd latest_version current_version
+  local name type cmd latest_version current_version temp_dir
 
   _config_value ".packages.git_file_downloads[]" | while read -r dependency; do
     name=$(echo "$dependency" | yq ".name")
@@ -128,23 +128,16 @@ _update_git_file_downloads() {
 }
 
 _update_git_repositories() {
-  local name git_path post_cmd changes
+  local name git_path changes
 
   _config_value ".packages.git_repositories[]" | while read -r dependency; do
     name=$(echo "$dependency" | yq ".name")
     git_path=$(echo "$dependency" | yq ".path")
-    post_cmd=$(echo "$dependency" | yq ".post_cmd")
 
     _print_info "Update $name"
     changes=$(git -C "$(eval realpath "$git_path")" pull)
 
     echo "$changes"
-
-    if [ "$changes" = "Already up to date." ] || [ "$post_cmd" = null ]; then
-      continue
-    fi
-
-    eval "$post_cmd"
   done
 }
 
