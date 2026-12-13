@@ -7,6 +7,7 @@ local options = {
     jsonc = { "jq" },
     lua = { "stylua" },
     markdown = { "rumdl" },
+    toml = { "tombi" },
   },
 
   format_on_save = {
