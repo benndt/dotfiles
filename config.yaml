@@ -89,10 +89,8 @@ packages:
     - name: bahaaio/pomo
       type: release
       cmd: |
-        mkdir "$HOME/.local/bin/pomo-update" && 
-        wget --no-verbose -qO- "https://github.com/Bahaaio/pomo/releases/download/$latest_version/pomo_Linux_x86_64.tar.gz" | tar -xzv -C "$HOME/.local/bin/pomo-update" && 
-        mv --update "$HOME/.local/bin/pomo-update/pomo" "$HOME/.local/bin" && 
-        rm -rf "$HOME/.local/bin/pomo-update"
+        wget --no-verbose -qO- "https://github.com/Bahaaio/pomo/releases/download/v$latest_version/pomo_Linux_x86_64.tar.gz" | tar -xzv -C "$temp_dir" && 
+        mv --update "$temp_dir/pomo" "$HOME/.local/bin" 
     - name: catppuccin/alacritty
       type: commit
       cmd: |
@@ -102,9 +100,8 @@ packages:
       type: release
       cmd: |
         rm -rf "$HOME/.config/aseprite/extensions/catppuccin-theme-mocha" && 
-        wget --no-verbose -O "$HOME/.config/aseprite/extensions/catppuccin-update.zip" "https://github.com/catppuccin/aseprite/releases/download/v$latest_version/mocha.aseprite-extension" && 
-        unzip -q "$HOME/.config/aseprite/extensions/catppuccin-update.zip" -d "$HOME/.config/aseprite/extensions" && 
-        rm "$HOME/.config/aseprite/extensions/catppuccin-update.zip"
+        wget --no-verbose -O "$temp_dir/catppuccin-update.zip" "https://github.com/catppuccin/aseprite/releases/download/v$latest_version/mocha.aseprite-extension" && 
+        unzip -q "$temp_dir/catppuccin-update.zip" -d "$HOME/.config/aseprite/extensions"
     - name: catppuccin/bat
       type: commit
       cmd: |
@@ -144,11 +141,10 @@ packages:
     - name: catppuccin/kde
       type: release
       cmd: |
-        git clone --depth=1 --branch "v$latest_version" https://github.com/catppuccin/kde && 
-        cd kde && 
+        git clone --depth=1 --branch "v$latest_version" https://github.com/catppuccin/kde "$temp_dir" && 
+        cd "$temp_dir" && 
         ./install.sh --no-cursor 1 14 1 auto && 
-        cd .. && 
-        rm -rf kde 
+        cd "$HOME"
     - name: catppuccin/rofi
       type: commit
       cmd: |

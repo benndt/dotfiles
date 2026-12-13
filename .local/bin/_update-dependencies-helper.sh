@@ -120,7 +120,9 @@ _update_git_file_downloads() {
       continue
     fi
 
+    temp_dir=$(mktemp -d)
     eval "$cmd"
+    rm -rf "$temp_dir"
     _update_current_version "$name" "$latest_version"
   done
 }
