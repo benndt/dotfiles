@@ -10,7 +10,7 @@ _ask_for_update() {
     return
   fi
 
-  echo "Do you want to update all depedencies? (y/n): "
+  echo "Do you want to update all dependencies? (y/n): "
   read -r result </dev/tty
 
   if [[ "${result}" == "y" ]]; then
