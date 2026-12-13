@@ -36,11 +36,11 @@ merge = '"'
 rebase = '"'
 
 [git_status]
-ahead = ""
-behind = ""
+ahead = " "
+behind = " "
 deleted = ""
-diverged = ""
-format = "[$ahead_behind $all_status]($style)"
+diverged = " "
+format = "[$ahead_behind$all_status]($style)"
 renamed = ""
 stashed = ""
 style = "yellow"
