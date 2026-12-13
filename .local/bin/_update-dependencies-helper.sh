@@ -86,7 +86,9 @@ _update_nvim_dependencies() {
   _print_info "Update nvim dependencies"
   nvim --headless "+Lazy! sync" +qa
   nvim --headless "+MasonUpdate" +qa
+  echo ""
   nvim --headless "+TSUpdate" +qa
+  echo ""
 }
 
 _update_self_managed() {
