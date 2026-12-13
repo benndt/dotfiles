@@ -53,8 +53,6 @@ packages:
     - gdtoolkit
 
   manual_downloads:
-    - name: catppuccin/aseprite
-      link: https://github.com/catppuccin/aseprite
     - name: catppuccin/godot
       link: https://github.com/catppuccin/godot
     - name: catppuccin/obsidian
@@ -143,6 +141,13 @@ packages:
       cmd: |
         rm -f "$HOME/.config/fzf/catppuccin-fzf-mocha.sh" &&
         wget --no-verbose -P "$HOME/.config/fzf" https://github.com/catppuccin/fzf/raw/main/themes/catppuccin-fzf-mocha.sh
+    - name: catppuccin/aseprite
+      type: release
+      cmd: |
+        rm -rf "$HOME/.config/aseprite/extensions/catppuccin-theme-mocha" && 
+        wget --no-verbose -O "$HOME/.config/aseprite/extensions/catppuccin-update.zip" "https://github.com/catppuccin/aseprite/releases/download/$latest_version/mocha.aseprite-extension" && 
+        unzip -q "$HOME/.config/aseprite/extensions/catppuccin-update.zip" -d "$HOME/.config/aseprite/extensions" && 
+        rm "$HOME/.config/aseprite/extensions/catppuccin-update.zip"
     - name: bahaaio/pomo
       type: release
       cmd: |
