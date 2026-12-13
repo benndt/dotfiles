@@ -1,34 +1,34 @@
-"$schema" = 'https://starship.rs/config-schema.json'
+"$schema" = "https://starship.rs/config-schema.json"
 
-add_newline = false
+add_newline = true
 continuation_prompt = "[❯❯](bold pink) "
 format = ''' $status$directory$git_branch$git_commit$git_status$git_state
  $character'''
 palette = "catppuccin_mocha"
-right_format = '$cmd_duration'
+right_format = "$cmd_duration"
 
 [character]
-error_symbol = '[❯](bold pink)'
-success_symbol = '[❯](bold pink)'
+error_symbol = "[❯](bold pink)"
+success_symbol = "[❯](bold pink)"
 
 [cmd_duration]
-format = '[$duration]($style) '
+format = "[$duration]($style) "
 min_time = 5000
 style = "yellow"
 
 [directory]
 truncation_length = 0
 truncate_to_repo = false
-style = 'blue'
+style = "blue"
 
 [git_branch]
-format = '[$branch]($style) '
+format = "[$branch]($style) "
 only_attached = true
-style = 'green'
+style = "green"
 
 [git_commit]
 commit_hash_length = 8
-format = '[➦ $hash$tag]($style) '
+format = "[➦ $hash$tag]($style) "
 
 [git_state]
 bisect = '"'
@@ -36,17 +36,17 @@ merge = '"'
 rebase = '"'
 
 [git_status]
-ahead = ''
-behind = ''
-deleted = ''
-diverged = ''
-format = '[$ahead_behind$all_status]($style)'
-modified = ''
-renamed = ''
-staged = ''
-stashed = ''
-style = 'yellow'
-untracked = ''
+ahead = ""
+behind = ""
+deleted = ""
+diverged = ""
+format = "[$ahead_behind$all_status]($style)"
+modified = ""
+renamed = ""
+staged = ""
+stashed = ""
+style = "yellow"
+untracked = ""
 
 [status]
 disabled = false

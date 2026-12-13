@@ -1,6 +1,6 @@
 [general]
 import = [
-  "~/.config/alacritty/catppuccin-mocha.toml"
+  "~/.config/alacritty/catppuccin-mocha.toml",
 ]
 
 [window]
@@ -11,7 +11,7 @@ style = { shape = "Beam" }
 
 [mouse]
 bindings = [
-  { mouse = "Middle", action = "PasteSelection" }
+  { mouse = "Middle", action = "PasteSelection" },
 ]
 
 [keyboard]
@@ -20,7 +20,7 @@ bindings = [
   { key = "ArrowDown", mods = "Control", action = "ScrollLineDown" },
   { key = "ArrowUp", mods = "Control | Alt", action = "ScrollPageUp" },
   { key = "ArrowUp", mods = "Control", action = "ScrollLineUp" },
-  { key = "T", mods = "Control | Shift", action = "CreateNewWindow" }
+  { key = "T", mods = "Control | Shift", action = "CreateNewWindow" },
 ]
 
 [selection]
