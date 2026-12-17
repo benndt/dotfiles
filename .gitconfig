@@ -12,8 +12,6 @@
   defaultBranch = main
 [interactive]
   diffFilter = delta --color-only
-[add.interactive]
-  useBuiltin = false
 [include]
   path = ~/.config/delta/themes/catppuccin.gitconfig
 [delta]
