@@ -17,7 +17,7 @@ hl.on("workspace.created", function(workspace)
 	local current_hour = os.date("*t").hour
 	local programs = workspace_programs
 
-	if current_hour >= 18 then
+	if current_hour >= 18 or current_hour < 5 then
 		programs = night_workspace_programs
 	end
 
