@@ -36,7 +36,7 @@
   "custom/lock": {
     "format": "  ",
     "tooltip-format": "Lock",
-    "on-click": "hyprlock"
+    "on-click": "pidof hyprlock || hyprlock"
   },
   "custom/reboot": {
     "format": "  ",
