@@ -31,9 +31,9 @@ commit_hash_length = 8
 format = "[➦ $hash$tag]($style) "
 
 [git_state]
-bisect = '"'
-merge = '"'
-rebase = '"'
+bisect = ""
+merge = ""
+rebase = ""
 
 [git_status]
 ahead = " "
