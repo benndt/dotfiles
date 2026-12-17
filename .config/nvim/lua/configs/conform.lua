@@ -1,10 +1,10 @@
 local options = {
   formatters_by_ft = {
-    gd = { "gdformat" },
     gdscript = { "gdformat" },
     gdshader = { "clang-format" },
     json = { "jq" },
     jsonc = { "jq" },
+    just = { "just" },
     lua = { "stylua" },
     markdown = { "rumdl" },
     toml = { "tombi" },
