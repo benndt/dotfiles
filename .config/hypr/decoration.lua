@@ -2,7 +2,7 @@ local colors = require("themes.mocha")
 
 hl.config({
 	decoration = {
-		rounding = 16,
+		rounding = 8,
 		rounding_power = 2.4,
 
 		active_opacity = 1.0,
