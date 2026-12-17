@@ -1,5 +1,5 @@
 local terminal = "alacritty"
-local fileManager = "dolphin"
+local fileManager = terminal .. " --command spf"
 local screenshot = "flameshot screen"
 local menu = "rofi -show drun"
 local windowMenu = "rofi -show window"
@@ -29,7 +29,7 @@ hl.bind(
 	)
 )
 
-hl.bind("SUPER + T", function()
+hl.bind(mainMod .. " + T", function()
 	local layout = hl.get_config("general.layout")
 	if layout == "dwindle" then
 		hl.config({ general = { layout = "master" } })
