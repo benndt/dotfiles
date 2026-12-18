@@ -72,6 +72,15 @@
       "active": "",
       "special": ""
     },
+    "format-window-separator": ", ",
+    "window-rewrite": {},
+    "window-rewrite-default": "{class}",
+    "window-rewrite-group-format": "{count}x {icon}",
+    "window-rewrite-group-threshold": 2,
+    "tooltips": {
+      "default": "{name}: {windows}",
+      "empty": "{name}"
+    },
     "persistent-workspaces": {
       "DP-1": [
         1,
