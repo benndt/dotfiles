@@ -1,5 +1,13 @@
 return {
   {
+    "dlyongemallo/diffview-plus.nvim",
+    version = "*",
+  },
+  {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+  },
+  {
     "stevearc/conform.nvim",
     event = "BufWritePre",
     opts = require "configs.conform",
