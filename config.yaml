@@ -32,6 +32,9 @@ packages:
     - obs-studio
     - obsidian
     - python-pipx
+    - qt5-quickcontrols2
+    - qt6-declarative
+    - qt6-svg
     - ripgrep
     - rofi
     - slurp
@@ -150,6 +153,13 @@ packages:
       cmd: |
         rm -f "$HOME/.config/rofi/catppuccin-mocha.rasi" &&
         wget --no-verbose -P "$HOME/.config/rofi" https://github.com/catppuccin/rofi/raw/main/themes/catppuccin-mocha.rasi
+    - name: catppuccin/sddm
+      type: release
+      cmd: |
+        wget --no-verbose -O "$temp_dir/catppuccin-sddm.zip" "https://github.com/catppuccin/sddm/releases/download/v$latest_version/catppuccin-mocha-lavender-sddm.zip" &&
+        sudo mkdir -p /usr/share/sddm/themes &&
+        sudo rm -rf /usr/share/sddm/themes/catppuccin-mocha-lavender &&
+        sudo unzip -q "$temp_dir/catppuccin-sddm.zip" -d /usr/share/sddm/themes
     - name: catppuccin/waybar
       type: commit
       cmd: |
