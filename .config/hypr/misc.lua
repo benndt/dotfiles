@@ -10,6 +10,7 @@ hl.config({
 		force_default_wallpaper = 0,
 		key_press_enables_dpms = true,
 		mouse_move_enables_dpms = true,
+		render_unfocused_fps = 30,
 
 		vrr = 1,
 	},

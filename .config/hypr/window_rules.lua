@@ -50,6 +50,14 @@ hl.window_rule({
 	size = "(monitor_w/1.33) (monitor_h/1.33)",
 })
 
+hl.window_rule({
+	match = {
+		class = "^gw2-64\\.exe$",
+	},
+
+	render_unfocused = true,
+})
+
 local apps_to_center = {
 	"org.kde.kcalc",
 }
